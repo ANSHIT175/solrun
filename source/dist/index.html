@@ -1,0 +1,75 @@
+<!doctype html><html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SOLRUN — Arrakis Pulse</title><meta name="theme-color" content="#101215">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="#mission" aria-label="SOLRUN planner"><svg viewBox="0 0 54 40" width="44" height="32" aria-hidden="true"><path fill="currentColor" d="M9 24a18 18 0 0 1 36 0c-5-4-9-6-14-5C21 20 16 24 9 24Z"/><path d="M2 29C15 33 24 21 34 23s11 8 18 7M6 35c13 4 22-8 30-6s9 6 13 6" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" fill="none"/></svg>SOLRUN</a>
+<nav><a href="#mission"><i data-i="map"></i>Mission</a><a href="#water"><i data-i="drop"></i>Water log</a><a href="#trials"><i data-i="chart"></i>Trials</a></nav>
+<div class="tools"><small>Simulation</small><button id="guide" aria-label="Field guide" title="Field guide"><i data-i="book"></i></button></div>
+</div></header>
+<main class="wrap">
+<section id="mission">
+<div class="title"><div><small>Arrakis Pulse &nbsp; / &nbsp; Sector 07</small><h1>Return planner</h1></div>
+<div class="tools"><label class="select"><i data-i="layers"></i><select id="preset" aria-label="Scenario"></select><i data-i="down"></i></label>
+<button id="reset" aria-label="Reset mission" title="Reset mission"><i data-i="reset"></i></button></div></div>
+<div class="layout">
+<article class="map">
+<div class="terrain" id="terrain">
+<svg id="field" role="group" aria-label="Simulated routes to base"></svg>
+<div class="maptop"><small><i data-i="cross"></i>Tarek Basin</small><button id="risk" aria-pressed="false"><i data-i="wave"></i>Risk layer</button></div>
+<div class="mapbottom"><div class="legend"><span>Selected</span><span>Alternate</span><span>Blocked</span></div><button id="play">Replay</button></div>
+</div>
+<div class="strip">
+<div><span><i data-i="diamond"></i>Spice mined</span><strong id="cargo"></strong></div>
+<div><span><i data-i="drop"></i>Water at base</span><strong id="left"></strong></div>
+<div><span><i data-i="clock"></i>Arrival</span><strong id="eta"></strong></div>
+</div>
+</article>
+<article class="plan">
+<div class="row"><small>Last safe exit</small><b id="status"></b></div>
+<div id="deadline"></div><div id="recommend"></div>
+<div class="time"><div class="row"><label for="depart">Test departure</label><output id="time"></output></div>
+<input type="range" id="depart" min="0" max="6" step="1" value="3">
+<div class="row scale"><span>14:00</span><span>14:15</span><span>14:30</span></div></div>
+<div id="why" aria-live="polite"></div>
+<div class="tools buttons"><button id="extra" class="primary"><i data-i="plus"></i>Mine 5 min more</button><button id="refill"><i data-i="drop"></i>Add 4 L</button></div>
+<div class="row lower"><button class="plain" id="best">Use best plan</button><button id="edit" class="plain"><i data-i="sliders"></i>Conditions</button></div>
+</article>
+</div>
+<div class="analysis">
+<article><div class="row"><h2>Route comparison</h2><span id="routeNote"></span></div><div class="scroll"><table id="routes"><thead><tr><th>Route</th><th>Gate time</th><th>Tremor</th><th>Water left</th><th>Result</th></tr></thead><tbody></tbody></table></div><p class="muted" id="limits"></p></article>
+<article><div class="row"><h2>Tremor forecast</h2><output id="slope"></output></div>
+<svg id="graph" role="img" aria-label="Echo Pass forecast in tremor units"></svg><div class="legend chart"><span>Readings</span><span>Forecast</span><span>Limit at 70</span></div></article>
+</div></section>
+<section id="water" hidden>
+<div class="title"><div><small>Arrakis Pulse &nbsp; / &nbsp; Supply control</small><h1>Water log</h1></div><a class="btn" href="#mission">Return to planner</a></div>
+<div class="layout">
+<article><div class="row"><h2>Tank balance</h2><span id="held"></span></div><div class="strip" id="balance"></div><p id="impact"></p><div class="scroll"><table id="ledger"><thead><tr><th>Receipt</th><th>Volume</th><th>Pump time</th><th>Score</th><th>Decision</th><th>Credit</th></tr></thead><tbody></tbody></table></div>
+<div class="row"><button class="plain" id="undo">Undo last receipt</button><button class="plain" id="clear">Clear receipts</button></div></article>
+<article class="forms"><h2>Simulate a delivery</h2><p>Try a normal refill, a duplicate receipt or an unusually fast pump.</p>
+<button class="primary" id="normal">Log 4 L in 20 seconds</button><button id="dupe">Repeat receipt</button><button id="fast">Log 4 L in 2 seconds</button><p id="msg" role="status"></p></article>
+</div><article class="sub"><h2>How the water check works</h2><p id="audit"></p><p class="muted">A high score signals unusual behavior. Only a review can establish fraud. All transfers are simulated.</p></article>
+</section>
+<section id="trials" hidden>
+<div class="title"><div><small>Arrakis Pulse &nbsp; / &nbsp; Evaluation</small><h1>100 mission trials</h1></div>
+<div class="tools"><label class="select"><select id="seed" aria-label="Trial seed"><option value="2026">Seed 2026</option><option value="2027">Seed 2027</option><option value="2028">Seed 2028</option><option value="42">Seed 42</option></select><i data-i="down"></i></label><button class="primary" id="export">Export CSV</button></div></div>
+<article><h2>Returns under three planning rules</h2>
+<p>Each rule uses the same 100 missions, routes and 10 L reserve. The simulator keeps future tremors hidden until it scores the chosen route.</p>
+<div id="bars"></div><div class="scroll"><table id="metrics"><thead><tr><th>Strategy</th><th>Returns</th><th>Breaches</th><th>Holds</th><th>Spice delivered</th><th>Planned water</th></tr></thead><tbody></tbody></table></div>
+<p class="muted">A return requires a simulated gate reading below 70 and at least 10 L at base. Holds and breaches earn zero delivered spice. Water figures include planned use on failed trips.</p></article>
+<article class="sub"><div class="row"><h2>Mission inspector</h2><label class="check"><input type="checkbox" id="misses" checked> SOLRUN breaches only</label></div><div id="cases"></div><div class="evidence"><div id="detail" aria-live="polite"></div><div id="curvePanel">
+<div class="row"><h3 id="curveTitle">Checkpoint forecast</h3><span class="curveLegend"><strong>Forecast</strong><strong>Simulation</strong></span></div>
+<svg id="curve" role="group" aria-label="Forecast and simulated checkpoint tremors"></svg>
+<div id="sample" aria-live="polite"></div></div></div></article>
+<article class="sub"><h2>Experimental design</h2><p>The snapshot rule freezes the last reading and uses a two-unit margin. The second rule projects the trend without a margin. SOLRUN projects the trend with a two-unit margin. Each picks the greatest feasible yield, breaking ties by travel time.</p><p class="muted">Five simulated observations precede each mission. Future readings include drift, noise and occasional shocks. Each seed generates a separate set of scenarios. The mission planner's custom inputs do not change these trials.</p></article>
+</section>
+<footer><span>Team dunecode &nbsp; / &nbsp; Dunesday 2026</span><span>Fictional terrain and simulated data. For demonstration only.</span></footer>
+</main>
+<dialog id="conditions"><form id="tune"><div class="row"><h2>Mission conditions</h2><button class="close" type="button" aria-label="Close"><i data-i="x"></i></button></div><div id="params"></div><h3>Past tremor readings</h3><div id="history"></div><p class="muted">Mission start is 14:00. The water log adds accepted transfers to your tank. A larger margin closes routes sooner.</p><button class="primary" type="submit">Recalculate best plan</button></form></dialog>
+<dialog id="help"><div class="row"><h2>Field guide</h2><button class="close" aria-label="Close"><i data-i="x"></i></button></div>
+<h3>Can we mine for five more minutes?</h3><p>In Rising tremors, try an extra mining cycle. Then add 4 L. Watch which route opens and check the reserve. Select a gate on the map to inspect a route. Reset restores the original mission and clears the log.</p>
+<h3>Extraction and return</h3><p>Each five-minute cycle yields 12 kg of spice. Both mining and driving use 2 L per cycle. SOLRUN checks seven departure times across three routes. It picks the largest feasible load and prefers the faster trip when payloads tie.</p>
+<h3>Sandworm warning</h3><p>Theil–Sen regression projects tremors from five observations. Echo Pass gets the full signal, Salt Flats 90%, and North Ridge 46%. Each route has one gate. The gate closes when the forecast plus the margin reaches 70.</p>
+<h3>Limits</h3><p>Shocks can defeat the forecast. SOLRUN models fictional water use, risk thresholds and travel times. Do not use it for real safety decisions.</p><button class="primary close">Back to simulation</button></dialog>
+<script src="forest.js"></script><script src="engine.js"></script><script src="app.js"></script></body></html>

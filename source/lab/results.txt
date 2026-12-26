@@ -1,0 +1,20 @@
+SOLRUN | Four synthetic trials of 100 missions each
+Seed   Latest + 2    Forecast alone    SOLRUN + 2
+2026   59            86                90
+2027   50            81                84
+2028   59            86                91
+42     57            88                90
+
+Totals across 400 missions
+Latest reading + 2    225 returns, 175 breaches, 11640 kg delivered, 7042 L planned
+Forecast alone    341 returns, 59 breaches, 17820 kg delivered, 7180 L planned
+SOLRUN forecast + 2    355 returns, 45 breaches, 18252 kg delivered, 7162 L planned
+
+With a two-unit margin, 15 missions improved and 1 became worse.
+Separate departure check, applied only to the SOLRUN route
+Breaches flagged for a hold (11)    2026/57, 2026/79, 2026/81, 2027/10, 2027/59, 2027/76, 2027/97, 2028/17, 2028/43, 2028/97, 42/42
+Successful trips flagged    0
+Breaches still missed    34
+Returns after holds    355
+
+All consistency checks passed. These are simulated results.
