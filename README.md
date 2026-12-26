@@ -1,6 +1,6 @@
 # SOLRUN
 
-**Team dunecode · Anshit Pandey · Dunesday 2026 · Track 2, Arrakis Pulse**
+**Team dunecode · Anshit Pandey · Track 2, Arrakis Pulse**
 
 A spice crew can mine for five more minutes and collect another 12 kg. Can it still get home with enough water before sandworm activity closes the crossing? SOLRUN searches departure times and routes together. It explains a blocked departure and shows what a verified refill would change.
 
@@ -95,7 +95,7 @@ To retrain, create a Python environment, install `python -m pip install -r sourc
 
 ## References
 
-- [Dunesday problem statements and guidelines, Protégé, IGDTUW](https://d8it4huxumps7.cloudfront.net/uploads/submissions_case/6b2786ff97d7f_dunesday_tracks_guidelines.docx) for the Arrakis Pulse brief.
+-  problem statements and guidelines, Protégé, (https://d8it4huxumps7.cloudfront.net/uploads/submissions_case/6b2786ff97d7f_dunesday_tracks_guidelines.docx) for the Arrakis Pulse brief.
 - [SciPy, theilslopes](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.theilslopes.html) for the median-slope and joint-intercept definitions. The browser implements the fit in JavaScript.
 - [scikit-learn, IsolationForest](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.IsolationForest.html) for the offline anomaly model.
 - [Shortest-path algorithms for time-dependent networks](https://cris.technion.ac.il/en/publications/shortest-path-algorithms-for-time-dependent-networks/) for background on time-dependent routing. SOLRUN uses exhaustive evaluation on a small fixed route set.
