@@ -99,4 +99,4 @@ To retrain, create a Python environment, install `python -m pip install -r sourc
 - [SciPy, theilslopes](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.theilslopes.html) for the median-slope and joint-intercept definitions. The browser implements the fit in JavaScript.
 - [scikit-learn, IsolationForest](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.IsolationForest.html) for the offline anomaly model.
 - [Shortest-path algorithms for time-dependent networks](https://cris.technion.ac.il/en/publications/shortest-path-algorithms-for-time-dependent-networks/) for background on time-dependent routing. SOLRUN uses exhaustive evaluation on a small fixed route set.
-- [NIOSH publication 2023-125](https://www.cdc.gov/niosh/publications/numbered/2023-125.html) for scenario-based mine training as a possible use case. No affiliation or field validation is implied.
+- [NIOSH publication 2023-125](https://www.cdc.gov/niosh/publications/numbered/2023-125.html) for scenario-based mine training as a possible use case. No affiliation or field validation is implied
